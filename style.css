@@ -1,0 +1,211 @@
+
+/*
+   1. DESIGN TOKENS
+*/
+
+:root {
+    /* Colores */
+    --color-primary: #334155;
+    --color-primary-hover: #1e293b;
+    --color-surface: #ffffff;
+    --color-bg: #f1f5f9;
+    --color-text: #1e293b;
+    --color-border: #e2e8f0;
+
+    /* Espaciado */
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+
+    /* Bordes */
+    --radius-md: 12px;
+}
+
+
+/*
+   2. ESTILOS GENERALES
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    line-height: 1.6;
+}
+
+
+/*
+   3. HEADER
+*/
+
+header {
+    text-align: center;
+    padding: 40px var(--space-md) 16px;
+}
+
+header h1 {
+    color: var(--color-primary);
+    font-size: 32px;
+    margin-bottom: var(--space-sm);
+}
+
+header p {
+    color: #64748b;
+    margin: 0;
+}
+
+
+/*
+   4. CONTENEDOR PRINCIPAL
+*/
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+
+    max-width: 400px;
+    margin: 32px auto;
+    padding: var(--space-md);
+}
+
+
+/*
+   5. COMPONENTE CARD
+*/
+
+.card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    padding: var(--space-lg);
+    min-height: 240px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Título de la tarjeta */
+
+.card h2 {
+    color: var(--color-primary);
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+}
+
+/* Descripción de la tarjeta */
+
+.card p {
+    color: #64748b;
+    margin-top: 0;
+    margin-bottom: var(--space-lg);
+}
+
+/* Efecto hover de la tarjeta */
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+
+/*
+   6. COMPONENTE BUTTON
+*/
+
+/* Estilo general del botón */
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 20px;
+
+    background-color: white;
+    color: var(--color-primary);
+
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    margin-top: auto;
+
+    transition: all 0.3s ease;
+}
+
+/* Variante principal */
+
+.btn--primary {
+    background-color: white;
+    color: var(--color-primary);
+}
+
+/* Variante secundaria */
+
+.btn--secondary {
+    background-color: white;
+    color: var(--color-primary);
+}
+
+/* Efecto hover */
+
+.btn--primary:hover,
+.btn--secondary:hover {
+    background-color: var(--color-primary-hover);
+    color: white;
+}
+
+/* Estado de accesibilidad */
+
+.btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/*
+   7. TABLET
+*/
+
+@media (min-width: 600px) {
+
+    main {
+        max-width: 600px;
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/*
+   8. ESCRITORIO
+*/
+
+@media (min-width: 1024px) {
+
+    main {
+        max-width: 1100px;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 160px;
+        align-self: flex-start;
+    }
+
+}
